@@ -25,25 +25,25 @@ location ^~ /w/ {
 
 ```apache
 
-    RewriteRule ^/acl/(.*)$   /pages/acl.php?title=$1&args;
-    RewriteRule ^/move/(.*)$   /pages/move.php?title=$1&args;
-    RewriteRule ^/delete/(.*)$   /pages/delete.php?title=$1&args;
-    RewriteRule ^/history/(.*)$   /pages/history.php?title=$1&args;
-    RewriteRule ^/backlink/(.*)$   /pages/backlink.php?title=$1&args;
-    RewriteRule ^/raw/(.*)$   /pages/raw.php?title=$1&args;
-    RewriteRule ^/random$   /pages/random.php?args;
-    RewriteRule ^/RecentChanges$   /pages/RecentChanges.php?args;
-    RewriteRule ^/RecentDiscuss$   /pages/RecentDiscuss.php?args;
-    RewriteRule ^/NeedPages   /pages/NeedPages.php?args;
-    RewriteRule ^/OrphanedPages   /pages/OrphanedPages.php?args;
-    RewriteRule ^/UncategorizedPages   /pages/UncategorizedPages.php?args;
-    RewriteRule ^/OldPages   /pages/OldPages.php?args;
-    RewriteRule ^/ShortestPages   /pages/ShortestPages.php?args;
-    RewriteRule ^/LongestPages   /pages/LongestPages.php?args;
-    RewriteRule ^/BlockHistory   /pages/BlockHistory.php?args;
-    RewriteRule ^/RamdomPage   /pages/RamdomPage.php?args;
-    RewriteRule ^/Upload   /pages/Upload.php?args;
-    RewriteRule ^/License   /pages/License.php?args;
+    RewriteRule ^/acl/(.*)$   /pages/acl.php?title=$1&%{QUERY_STRING}
+    RewriteRule ^/move/(.*)$   /pages/move.php?title=$1&%{QUERY_STRING}
+    RewriteRule ^/delete/(.*)$   /pages/delete.php?title=$1&%{QUERY_STRING}
+    RewriteRule ^/history/(.*)$   /pages/history.php?title=$1&%{QUERY_STRING}
+    RewriteRule ^/backlink/(.*)$   /pages/backlink.php?title=$1&%{QUERY_STRING}
+    RewriteRule ^/raw/(.*)$   /pages/raw.php?title=$1&%{QUERY_STRING}
+    RewriteRule ^/random$   /pages/random.php?%{QUERY_STRING}
+    RewriteRule ^/RecentChanges$   /pages/RecentChanges.php?%{QUERY_STRING}
+    RewriteRule ^/RecentDiscuss$   /pages/RecentDiscuss.php?%{QUERY_STRING}
+    RewriteRule ^/NeedPages   /pages/NeedPages.php?%{QUERY_STRING}
+    RewriteRule ^/OrphanedPages   /pages/OrphanedPages.php?%{QUERY_STRING}
+    RewriteRule ^/UncategorizedPages   /pages/UncategorizedPages.php?%{QUERY_STRING}
+    RewriteRule ^/OldPages   /pages/OldPages.php?%{QUERY_STRING}
+    RewriteRule ^/ShortestPages   /pages/ShortestPages.php?%{QUERY_STRING}
+    RewriteRule ^/LongestPages   /pages/LongestPages.php?%{QUERY_STRING}
+    RewriteRule ^/BlockHistory   /pages/BlockHistory.php?%{QUERY_STRING}
+    RewriteRule ^/RamdomPage   /pages/RamdomPage.php?%{QUERY_STRING}
+    RewriteRule ^/Upload   /pages/Upload.php?%{QUERY_STRING}
+    RewriteRule ^/License   /pages/License.php?%{QUERY_STRING}
 ```
 
 ## ACL 처리 순서
