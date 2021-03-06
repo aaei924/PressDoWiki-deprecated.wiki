@@ -25,6 +25,8 @@ location ^~ /w/ {
 
 ```apache
 
+RewriteRule ^/w/(.*)$   /pages/view.php?title=$1&%{QUERY_STRING}
+RewriteRule ^/edit/(.*)$   /pages/edit.php?title=$1&%{QUERY_STRING}
     RewriteRule ^/acl/(.*)$   /pages/acl.php?title=$1&%{QUERY_STRING}
     RewriteRule ^/move/(.*)$   /pages/move.php?title=$1&%{QUERY_STRING}
     RewriteRule ^/delete/(.*)$   /pages/delete.php?title=$1&%{QUERY_STRING}
