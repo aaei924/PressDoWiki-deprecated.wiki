@@ -23,6 +23,28 @@ location ^~ /w/ {
  * 다섯 번째 location 블럭은 미디어위키 소프트웨어 내부에서 사용할 수도 있는 디렉토리를 설정한다.
 - wiki.mooo.org 에서 복사함
 
+```apache
+
+    RewriteRule ^/acl/(.*)$   /pages/acl.php?title=$1&args;
+    RewriteRule ^/move/(.*)$   /pages/move.php?title=$1&args;
+    RewriteRule ^/delete/(.*)$   /pages/delete.php?title=$1&args;
+    RewriteRule ^/history/(.*)$   /pages/history.php?title=$1&args;
+    RewriteRule ^/backlink/(.*)$   /pages/backlink.php?title=$1&args;
+    RewriteRule ^/raw/(.*)$   /pages/raw.php?title=$1&args;
+    RewriteRule ^/random$   /pages/random.php?args;
+    RewriteRule ^/RecentChanges$   /pages/RecentChanges.php?args;
+    RewriteRule ^/RecentDiscuss$   /pages/RecentDiscuss.php?args;
+    RewriteRule ^/NeedPages   /pages/NeedPages.php?args;
+    RewriteRule ^/OrphanedPages   /pages/OrphanedPages.php?args;
+    RewriteRule ^/UncategorizedPages   /pages/UncategorizedPages.php?args;
+    RewriteRule ^/OldPages   /pages/OldPages.php?args;
+    RewriteRule ^/ShortestPages   /pages/ShortestPages.php?args;
+    RewriteRule ^/LongestPages   /pages/LongestPages.php?args;
+    RewriteRule ^/BlockHistory   /pages/BlockHistory.php?args;
+    RewriteRule ^/RamdomPage   /pages/RamdomPage.php?args;
+    RewriteRule ^/Upload   /pages/Upload.php?args;
+    RewriteRule ^/License   /pages/License.php?args;
+```
 
 ## ACL 처리 순서
 1. 특정 사용자 ACL 확인
