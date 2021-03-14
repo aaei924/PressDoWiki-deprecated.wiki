@@ -23,6 +23,7 @@ location ^~ /w/ {
  * 다섯 번째 location 블럭은 미디어위키 소프트웨어 내부에서 사용할 수도 있는 디렉토리를 설정한다.
 - wiki.mooo.org 에서 복사함
 
+## URL SHORT SETTINGS - APACHE (수정 예정)
 ```apache
 
 RewriteRule ^/w/(.*)$   /pages/view.php?title=$1&%{QUERY_STRING}
@@ -47,6 +48,7 @@ RewriteRule ^/edit/(.*)$   /pages/edit.php?title=$1&%{QUERY_STRING}
     RewriteRule ^/Upload   /pages/Upload.php?%{QUERY_STRING}
     RewriteRule ^/License   /pages/License.php?%{QUERY_STRING}
 ```
+IIS에서는 규칙 불러오기란에 입력해주면 된다.
 
 ## ACL 처리 순서
 1. 특정 사용자 ACL 확인
