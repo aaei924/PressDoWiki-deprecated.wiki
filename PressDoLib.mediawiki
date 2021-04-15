@@ -1,8 +1,14 @@
 
 == 개요 ==
 [[Home|PressDo]]에서 사용하는 함수의 목록이다.
+/PressDoLib.php에 있다.
 
 == 목록 ==
+=== dbConnect.php ===
+DB의 기본적인 부분을 담당한다.
+ * SQL_Query($쿼리문) - 쿼리문을 실행한다.
+ * SQL_Assoc($쿼리) - 쿼리 실행 결과를 연관배열로 추출한다.
+
 === class PressDo ===
 전체적으로 다루는 부분이다.
  * readSyntax($Raw) - 문법 읽어들이기
