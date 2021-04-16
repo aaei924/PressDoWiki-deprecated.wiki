@@ -1,0 +1,310 @@
+== 개요 ==
+[[Home|PressDo]]의 DB 표 구조에 대해 다룬다.
+
+== 테이블 ==
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+! colspan="3" style="background-color:#FF0;" | ACL_Document - 문서 개별 ACL
+! style="background-color:#FF0;" | 
+! style="background-color:#FF0;" | 
+! style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | DocNm
+| style="background-color:#FF0;" | no
+| style="background-color:#FF0;" | condition
+| style="background-color:#FF0;" | access
+| style="background-color:#FF0;" | action
+| style="background-color:#FF0;" | expiration
+|- style="vertical-align:middle;"
+| 위키:대문
+| 1
+| perm:member
+| edit_request
+| deny
+| 3600
+|} 
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="2" style="background-color:#FF0;" | ACL_NS   - 이름공간 ACL
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | namespace
+| style="background-color:#FF0;" | no
+| style="background-color:#FF0;" | condition
+| style="background-color:#FF0;" | access
+| style="background-color:#FF0;" | action
+| style="background-color:#FF0;" | expiration
+|- style="vertical-align:middle;"
+| style="background-color:#FFF;" | 문서
+| 1
+| perm:admin
+| edit
+| allow
+| 0
+|}
+
+{| class="wikitable"  
+|- style="vertical-align:middle;"
+| colspan="3" style="background-color:#FF0;" | ACL_groups   - ACL 그룹 목록 및 설정
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | name
+| style="background-color:#FF0;" | description
+| style="background-color:#FF0;" | perms
+| style="background-color:#FF0;" | updated
+|- style="vertical-align:middle;"
+| style="background-color:#FFF;" | samugwan
+| 사무관이다.
+| {"login_history"}
+| 2021-04-16 10:58
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle; background-color:#FF0;"
+| colspan="3" | ACL_log   - 문서/이름공간 ACL 변경 로그
+| 
+| 
+| 
+| 
+| 
+| 
+|- style="vertical-align:middle; background-color:#FF0;"
+| changer
+| target_name
+| target_name
+| result
+| access
+| action
+| condition
+| datetime
+| expiration
+|- style="vertical-align:middle;"
+| admin
+| namespace
+| 틀
+| insert
+| edit_request
+| gotons
+| perm:any
+| 2021-04-16 10:58
+| 0
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="3" style="background-color:#FF0;" | ACL_group_log   - 사용자 ACL 그룹 조정 로그
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | id
+| style="background-color:#FF0;" | changer
+| style="background-color:#FF0;" | target
+| style="background-color:#FF0;" | target_group
+| style="background-color:#FF0;" | result
+| style="background-color:#FF0;" | comment
+| style="background-color:#FF0;" | datetime
+| style="background-color:#FF0;" | expiration
+|- style="vertical-align:middle;"
+| 2556710
+| admin
+| ip:1.1.1.1
+| 차단된 사용자
+| insert
+| 긴급차단.
+| 2021-04-16 10:58
+| 7201
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="3" style="background-color:#FF0;" | ACL_user   - 현재 적용된 사용자 ACL 설정
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | id
+| style="background-color:#FF0;" | name
+| style="background-color:#FF0;" | aclgroup
+| style="background-color:#FF0;" | comment
+| style="background-color:#FF0;" | datetime
+| style="background-color:#FF0;" | expiration
+|- style="vertical-align:middle;"
+| 2556710
+| ip:1.1.1.1
+| 차단된 사용자
+| 긴급차단.
+| 2021-04-16 10:58
+| 3600
+|- style="vertical-align:middle;"
+| 1234251
+| member:admin
+| 관리자
+| ACL TEST
+| 2021-04-16 10:58
+| 0
+|}
+
+{| class="wikitable"  
+|- style="vertical-align:middle; background-color:#FF0;"
+| colspan="5" | Document   - 문서 편집 데이터 / 숨겨진 판본 데이터 (최신판본은 Latest 값으로 판단)
+| 
+| 
+| 
+| 
+|- style="vertical-align:middle; background-color:#FF0;"
+| DocNm
+| namespace
+| content
+| version
+| contributor
+| datetime
+| comment
+| logtype
+| hidden
+|- style="vertical-align:middle;"
+| 위키:대문
+| 위키
+| <raw data>
+| 13
+| member:admin
+| 2021-04-16 10:58
+| 수정요약.
+| edit
+| FALSE
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="2" style="background-color:#FF0;" | member   - 회원정보
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | id
+| style="background-color:#FF0;" | email
+| style="background-color:#FF0;" | password
+| style="background-color:#FF0;" | perm
+| style="background-color:#FF0;" | last_ua
+|-
+| style="vertical-align:middle;" | admin
+| style="text-decoration:underline; color:#0563C1;" | admin@prws.kr
+| style="vertical-align:middle;" | <hash>
+| style="vertical-align:middle;" | {"login_history", "admin"}
+| style="vertical-align:middle;" | <user-agent>
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="2" style="background-color:#FF0;" | login_history   - 로그인 이력
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | id
+| style="background-color:#FF0;" | ip
+| style="background-color:#FF0;" | datetime
+|- style="vertical-align:middle;"
+| admin
+| 127.0.0.1
+| 2021-04-16 10:58
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="3" style="background-color:#FF0;" | user_log   - 사용자 권한 조정 및 다중게정검사 로그
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | changer
+| style="background-color:#FF0;" | target
+| style="background-color:#FF0;" | datetime
+| style="background-color:#FF0;" | action
+| style="background-color:#FF0;" | content
+|- style="vertical-align:middle;"
+| admin
+| aclgroup:관리자
+| 2021-04-16 10:58
+| grant
+| {"remove":"hide_thread_comment",   add:"delete_thread"}
+|- style="vertical-align:middle;"
+| admin
+| member:admin
+| 2021-04-16 10:58
+| login_history
+| NULL
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="2" style="background-color:#FF0;" | thread_log   - 토론 관련 로그
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | thread
+| style="background-color:#FF0;" | comment_no
+| style="background-color:#FF0;" | username
+| style="background-color:#FF0;" | action
+| style="background-color:#FF0;" | content
+| style="background-color:#FF0;" | datetime
+| style="background-color:#FF0;" | blind
+|- style="vertical-align:middle;"
+| TestyNoise
+| 4
+| member:admin
+| pause
+| 스레드 상태를 '''pause'''로 변경
+| 2021-04-16 10:58
+| false.
+|- style="vertical-align:middle;"
+| TestyNoise
+| 3
+| ip:1.1.1.1
+| comment
+| #2 토론 시작했습니다.
+| 2021-04-16 10:58
+| true.
+|- style="vertical-align:middle;"
+| TestyNoise
+| NULL
+| member:admin
+| delete
+| NULL
+| 2021-04-16 10:58
+| NULL
+|- style="vertical-align:middle;"
+| TestyNoise
+| 5
+| member:admin
+| move
+| 스레드를 {문서}로 이동
+| 2021-04-16 10:58
+| false.
+|}
+
+{| class="wikitable" 
+|- style="vertical-align:middle;"
+| colspan="2" style="background-color:#FF0;" | thread_list   - 토론 목록
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+| style="background-color:#FF0;" | 
+|- style="vertical-align:middle;"
+| style="background-color:#FF0;" | id
+| style="background-color:#FF0;" | DocNm
+| style="background-color:#FF0;" | topic
+| style="background-color:#FF0;" | creator
+| style="background-color:#FF0;" | status
+|- style="vertical-align:middle;"
+| TestyNoise
+| 위키:대문
+| 문서 삭제 토론
+| member:admin
+| normal
+|}
