@@ -158,6 +158,7 @@
 | 
 | 
 | 
+|
 |- style="vertical-align:middle; background-color:#FF0;"
 | DocNm
 | namespace
@@ -168,6 +169,7 @@
 | comment
 | logtype
 | hidden
+| latest
 |- style="vertical-align:middle;"
 | 위키:대문
 | 위키
@@ -177,7 +179,8 @@
 | 2021-04-16 10:58
 | 수정요약.
 | edit
-| FALSE
+| false
+| true
 |}
 
 {| class="wikitable" 
@@ -262,7 +265,7 @@
 | pause
 | 스레드 상태를 '''pause'''로 변경
 | 2021-04-16 10:58
-| false.
+| false
 |- style="vertical-align:middle;"
 | TestyNoise
 | 3
@@ -270,7 +273,7 @@
 | comment
 | #2 토론 시작했습니다.
 | 2021-04-16 10:58
-| true.
+| true
 |- style="vertical-align:middle;"
 | TestyNoise
 | NULL
@@ -286,7 +289,7 @@
 | move
 | 스레드를 {문서}로 이동
 | 2021-04-16 10:58
-| false.
+| false
 |}
 
 {| class="wikitable" 
