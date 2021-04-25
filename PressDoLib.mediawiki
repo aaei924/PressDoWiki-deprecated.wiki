@@ -32,8 +32,11 @@ DB의 기본적인 부분을 담당한다.
 * LoadDocument($이름공간, $문서명, $리비전)
 * SaveDocument($이름공간, $문서명, $문서내용, $편집요약, $기여자, $되돌린버전, $기여자, $편집요청 URL, $변경된 ACL, $이동전문서, $이동후문서): 편집내용을 저장한다.
 * LoadHistory($문서ID): 문서의 역사를 불러온다. 매개변수가 없으면 최근 편집내역 100개를 불러온다.
-* hideHistory($문서명, $리비전): 해당 버전의 문서 판본을 숨김처리한다.
+* hideHistory($문서ID, $리비전): 해당 버전의 문서 판본을 숨김처리한다.
 * getRandom($문서수): 주어진 개수만큼 임의의 문서명을 추출한다.
+* editRequest($문서ID, $내용, $요약, $기준판, $편집자ID, $편집자IP): 편집 요청을 생성한다.
+* modifyEditRequest($URL, $내용, $요약): 편집요청을 수정한다.
+* processEditRequest($편집요청URL, $허용여부, $승인된 판본, $승인시각): 편집요청을 처리한다.
 
 === class ACL ===
 ACL 설정에 관한 동작을 다룬다.
@@ -50,3 +53,11 @@ ACL 설정에 관한 동작을 다룬다.
 * addNSACL($이름공간, $동작, $조건, $허용여부, $기간): 해당 이름공간의 ACL 규칙을 추가한다.
 * deleteNSACL($ID): 해당 이름공간 ACL 설정을 삭제한다.
 * writeACLlog($실행자, $대상IP, $대상ID, 대상ACL그룹, $코멘트, $처리시각, $만료시각, $동작, $grant내용): ACLgroup 변경 및 grant 로그를 기록한다.
+
+=== class Thread ===
+토론에 관한 사항을 다룬다.
+* addThread($문서ID, $토론제목): 새 토론을 생성한다.
+* addThreadComment($토론URL, $내용, $작성자ID, $작성자IP, $작성시각, $토론상태): 새 스레드를 작성함.
+* editThread($토론URL, $주제, $상태): 토론 주제 또는 상태를 변경함
+* moveThread($토론URL, $옮길문서): 토론이 속해 있는 문서를 옮긴다.
+* deleteThread($토론URL): 토론을 삭제한다.
