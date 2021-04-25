@@ -3,6 +3,8 @@
 [[Home|PressDo]]에서 사용하는 함수의 목록이다.
 /PressDoLib.php에 있다.
 
+기존 함수 개편안이라 현재와는 다를 수 있다.
+
 == 목록 ==
 === dbConnect.php ===
 DB의 기본적인 부분을 담당한다.
@@ -11,23 +13,40 @@ DB의 기본적인 부분을 담당한다.
 
 === class PressDo ===
 전체적으로 다루는 부분이다.
-* readSyntax($Raw) - 문법 읽어들이기
-* getip() - IP 주소 얻기
-* ConstUser($세션) - 로그인 시 사용자 정보를 변수에 설정한다.
+* readSyntax($Raw): 문법 읽어들이기
+* getip(): IP 주소 얻기
+* starDocument($저장/제거여부, $문서ID, $ID): 해당 문서를 문서함에 저장하거나 제거한다.
+* getStarred($ID): 해당 유저의 문서함 목록을 불러온다.
+* requestAPI($URL, $세션): 내부 API를 통해 페이지 정보를 불러온다.
 
-=== class Data ===
-DB와 관계된 동작들을 다룬다.
-* LoadOldDocument($문서명, $버전) - 최신 버전을 제외한 특정 버전의 문서를 불러온다.
-* LoadLatestDocument($문서명) - 최신 버전의 문서를 불러온다.
-* SaveDocument($문서명, $문서내용, $편집요약) - 편집된 문서를 저장한다.
-* hidehistory($문서명, $버전) - 해당 버전의 문서 판본을 숨김처리한다.
-* goRandom() - 임의의 문서명을 추출한다.
-* getDocACL($문서명, $동작) - 해당 문서에 설정된 해당 동작의 ACL 규칙들을 가져온다.
-* checkACL($사용자변수, $규칙들) - 사용자에 해당하는 규칙이 있는지 확인한다.
-* removeDocACL($ACL번호) - 해당 번호에 대응하는 ACL 설정을 제거한다.
-* removeUserACLgroup($ID) - ID에 해당하는 사용자 ACL 설정을 제거한다.
-* removeACLgroup($이름) - 해당하는 이름의 ACL 그룹을 제거한다.
-* setDocACL($문서명, $동작, $허용여부, $대상, $기한) - 대상에 대해 (기한)만큼 문서에서 동작을 허용하거나 거부한다.(기본값 처리도 가능)
-* addUserACLgroup($사용자, $그룹) - 사용자를 해당 그룹에 편입시킨다.
-* setACLNS($이름, $읽기, $쓰기, $편집요청, $이동, $삭제, $토론생성, $토론댓글, $사용자관리, $ACL변경) - 해당 그룹의 이름공간 ACL 설정을 변경한다.
-* addACLgroup($이름, $설명, $읽기, $쓰기, $편집요청, $이동, $삭제, $토론생성, $토론댓글, $사용자관리, $ACL변경) - 해당 이름공간 ACL 설정을 적용하여 새 ACL 그룹을 생성한다
+=== class Member ===
+회원관리 관련 동작을 다룬다.
+* addUser($ID, $비밀번호(hash), $email): 사용자를 추가한다.
+* loginUser($ID, $datetime, $IP, $User-Agent): 로그인 기록을 남긴다.
+* modifyUser($ID, $비밀번호(hash), $email): 수정된 사용자정보를 저장한다.
+* loginHistory($ID/IP): 로그인 기록을 불러온다.
+* grantUser($ID, array $권한들): 사용자에게 권한을 부여한다.
+
+=== class Docs ===
+문서 동작과 관계된 동작들을 다룬다.
+* LoadDocument($이름공간, $문서명, $리비전)
+* SaveDocument($이름공간, $문서명, $문서내용, $편집요약, $기여자, $되돌린버전, $기여자, $편집요청 URL, $변경된 ACL, $이동전문서, $이동후문서): 편집내용을 저장한다.
+* LoadHistory($문서ID): 문서의 역사를 불러온다. 매개변수가 없으면 최근 편집내역 100개를 불러온다.
+* hideHistory($문서명, $리비전): 해당 버전의 문서 판본을 숨김처리한다.
+* getRandom($문서수): 주어진 개수만큼 임의의 문서명을 추출한다.
+
+=== class ACL ===
+ACL 설정에 관한 동작을 다룬다.
+* getDocACL($문서ID): 해당 문서에 설정된 ACL 규칙들을 가져온다. 규칙이 없으면 false를 반환한다.
+* addACL($문서ID, $동작, $조건, $허용여부, $기간): 해당 문서의 ACL 규칙을 추가한다.
+* checkACL($ID/IP, $perm, $ACL Group, $규칙들): 규칙들 중 사용자에 해당하는 규칙이 있는지 No 순으로 확인한다. 있을 경우 action 값을, 없을 경우 다음 번호로 넘어가며 맨 끝 No까지 넘어가면 deny를 반환한다.
+* deleteACL($ID): 해당 번호에 대응하는 ACL 설정을 제거한다.
+* addACLgroup($이름, $perms): 새 ACL그룹을 추가한다.
+* editACLgroup($ID, $이름, $perms): 해당 ID의 ACL그룹 설정을 수정한다.
+* delACLgroup($ID): 해당하는 ID의 ACL 그룹을 제거한다.
+* ACLgroupList($ID): 해당 사용자의 ACL그룹 목록을 불러온다. 매개변수가 없으면 전체 목록을 불러온다.
+* addtoACLgroup($사용자/IP, $그룹ID): 사용자를 해당 그룹에 추가한다.
+* getNSACL($이름공간 ): 해당 이름공간의 ACL 설정을 가져온다.
+* addNSACL($이름공간, $동작, $조건, $허용여부, $기간): 해당 이름공간의 ACL 규칙을 추가한다.
+* deleteNSACL($ID): 해당 이름공간 ACL 설정을 삭제한다.
+* writeACLlog($실행자, $대상IP, $대상ID, 대상ACL그룹, $코멘트, $처리시각, $만료시각, $동작, $grant내용): ACLgroup 변경 및 grant 로그를 기록한다.
