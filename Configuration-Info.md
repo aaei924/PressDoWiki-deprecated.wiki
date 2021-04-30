@@ -50,6 +50,21 @@ RewriteRule ^/edit/(.*)$   /pages/edit.php?title=$1&%{QUERY_STRING}
 ```
 IIS에서는 규칙 불러오기란에 입력해주면 된다.
 
+
+# 新 처리 방식 계획안
+NGINX
+```nginx
+location ^~ / {
+    rewrite ^/(.*)$   /pages/index.php?args;
+}
+```
+
+APACHE
+```apache
+RewriteRule ^/(.*)$   /pages/index.php?%{QUERY_STRING}
+```
+
+
 ## ACL 처리 순서
 1. 특정 사용자 ACL 확인
 2. 문서 ACL 확인
